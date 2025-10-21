@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta
+      name="description"
+      content="Study Session Tracker - Track attendance and participation in study groups easily."
+    />
+    <title>Study Session Tracker</title>
+
+    <!-- Favicon & PWA Manifest -->
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./assets/styles.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch((err) =>
+          console.warn("Service Worker registration failed:", err)
+        );
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- ============================
+           SIDEBAR (LEFT PANEL)
+      ============================ -->
+      <aside class="sidebar">
+        <h2 class="app-title">Study Session Tracker</h2>
+
+        <div class="control">
+          <label for="sessionMinutes">Session Time (minutes):</label>
+          <input type="number" id="sessionMinutes" value="60" min="1" />
+        </div>
+
+        <button class="btn btn-primary" id="btnCsv">📥 Download CSV</button>
+        <button class="btn btn-ghost" id="btnTheme">🌗 Light/Dark</button>
+        <button class="btn btn-danger" id="btnReset">🔄 Reset</button>
+
+        <div class="add-student">
+          <input type="text" id="studentName" placeholder="Enter student name" />
+          <button class="btn btn-success" id="btnAdd">Add Student</button>
+        </div>
+
+        <button class="btn btn-accent" id="btnList">📋 Student List</button>
+
+        <div class="note">
+          <strong>Requirements:</strong> 5 word minimum, excluding “um”, “like”.
+        </div>
+
+        <div class="timer">
+          <h3>⏱ Session Timer</h3>
+          <div id="timerDisplay" class="timer-display">00:00:00</div>
+          <div class="timer-buttons">
+            <button class="btn btn-success" id="btnStart">▶ Start</button>
+            <button class="btn btn-warning" id="btnStop">⏸ Stop</button>
+            <button class="btn btn-danger" id="btnResetTimer">⏹ Reset</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ============================
+           MAIN TABLE PANEL
+      ============================ -->
+      <section class="main-panel">
+        <!-- Students Table -->
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="th-name">Student Name</th>
+                <th class="th-center">Responses</th>
+                <th class="th-center">Participatory Dialogue</th>
+                <th class="th-center">Chat</th>
+                <th class="th-center">Total</th>
+                <th class="th-center">Delete</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Metrics Table -->
+        <div class="table-wrap">
+          <table class="table compact">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Average per Minute</th>
+              </tr>
+            </thead>
+            <tbody id="metricsBody">
+              <tr>
+                <td>Total Responses</td>
+                <td data-metric="total">0.0</td>
+              </tr>
+              <tr>
+                <td>Responses</td>
+                <td data-metric="responses">0.0</td>
+              </tr>
+              <tr>
+                <td>Participatory Dialogue</td>
+                <td data-metric="dialogue">0.0</td>
+              </tr>
+              <tr>
+                <td>Chat</td>
+                <td data-metric="chat">0.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================
+           CHARTS PANEL (RIGHT SIDE)
+      ============================ -->
+      <aside class="charts-panel">
+        <div class="chart-card">
+          <h3>Session Summary</h3>
+          <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3>Participation Overview</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Script -->
+    <script src="./assets/main.js"></script>
+  </body>
+</html>

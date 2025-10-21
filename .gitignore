@@ -1,0 +1,9 @@
+# Node modules and dependencies
+node_modules/
+
+# System and temporary files
+.DS_Store
+Thumbs.db
+
+# Build cache
+.vercel
